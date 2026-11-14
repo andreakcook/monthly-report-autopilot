@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+queryGroup Functions
+
+queryGroup Staging
+
+ref table FactService
+ref table LoadAudit
+ref table FactTarget
+ref table MonthlyNote
+ref table DimSite
+ref table DimProgram
+ref table DimDate
+ref table 'Report Measures'

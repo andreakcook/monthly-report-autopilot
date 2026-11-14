@@ -1,0 +1,56 @@
+table DimDate
+	lineageTag: 01ce5c71-4ba3-5db6-aaa1-13a9a6221885
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: bc73c78b-bde5-54b5-9b27-280e08b2432a
+		summarizeBy: none
+		sourceColumn: Date
+
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 5382fdfc-b911-5160-be3e-5ed279865835
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+	column MonthLabel
+		dataType: string
+		lineageTag: 6a3dfa70-d69f-5b1b-8721-fcc41f0fba45
+		summarizeBy: none
+		sourceColumn: MonthLabel
+		sortByColumn: MonthSort
+
+	column MonthSort
+		dataType: int64
+		isHidden
+		lineageTag: f124d440-4391-5200-b246-06d62dc15c54
+		summarizeBy: none
+		sourceColumn: MonthSort
+
+	column Year
+		dataType: int64
+		lineageTag: cd7486c7-783a-5b0d-80aa-9a81fbfa2777
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    // Whole months from the first to the last service, so the month picker lists only months with data.
+				    Dates0 = List.Buffer(FactService[service_date]),
+				    StartDate = Date.StartOfMonth(List.Min(Dates0)),
+				    EndDate = Date.EndOfMonth(List.Max(Dates0)),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(Base, {{"Date", type date}}),
+				    MonthStart = Table.AddColumn(Typed, "MonthStart", each Date.StartOfMonth([Date]), type date),
+				    MonthLabel = Table.AddColumn(MonthStart, "MonthLabel", each Date.ToText([Date], [Format = "MMM yyyy", Culture = "en-US"]), type text),
+				    MonthSort = Table.AddColumn(MonthLabel, "MonthSort", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    Year = Table.AddColumn(MonthSort, "Year", each Date.Year([Date]), Int64.Type)
+				in
+				    Year

@@ -1,0 +1,39 @@
+table DimProgram
+	lineageTag: ce6a2ecc-329e-51f0-8d96-4b4792848557
+
+	column program_id
+		dataType: string
+		lineageTag: 9ba2aca5-7616-5218-9a38-39477c0d00e9
+		summarizeBy: none
+		sourceColumn: program_id
+
+	column program_name
+		dataType: string
+		lineageTag: 64707055-ee34-5085-8170-32e5a69dd04b
+		summarizeBy: none
+		sourceColumn: program_name
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: fe0fa668-521c-5150-ba3a-e2bcef8a145d
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column unit_label
+		dataType: string
+		lineageTag: ec76bae9-f60f-54fc-84af-39161622402d
+		summarizeBy: none
+		sourceColumn: unit_label
+
+	partition DimProgram = m
+		mode: import
+		source =
+				#table(type table [program_id = text, program_name = text, sort_order = Int64.Type, unit_label = text], {
+				        {"PANTRY", "Food Pantry", 1, "pounds of food"},
+				        {"SWIM", "Youth Swim Lessons", 2, "lessons"},
+				        {"AFTERSCHOOL", "After-School Club", 3, "club days"},
+				        {"SENIOR", "Senior Wellness", 4, "classes"},
+				        {"UNMAPPED", "Not on the alias list yet", 99, ""}
+				})

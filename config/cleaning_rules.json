@@ -1,0 +1,46 @@
+{
+  "_about": "The one place the cleaning rules live. scripts/build_pbip.py writes them into the Power Query M, and scripts/clean_exports.py reads them for the tests, so the two can never disagree. A renamed column or a new spelling of a site is one line here.",
+  "files": {
+    "service_log_match": "servicelog",
+    "targets_match": "programtargets",
+    "extension": ".xlsx",
+    "skip_prefix": "~$"
+  },
+  "header_aliases": {
+    "service_id": ["Service ID", "Svc ID", "Service #"],
+    "service_date": ["Service Date", "Date of Service", "Date"],
+    "site": ["Site", "Location", "Branch"],
+    "program": ["Program", "Program Name"],
+    "household_id": ["Household ID", "HH ID", "Household #"],
+    "household_size": ["Household Size", "HH Size"],
+    "service_type": ["Service Type", "Type"],
+    "units": ["Units", "Qty", "Quantity"],
+    "first_visit": ["First Visit", "First Visit?", "New Household"]
+  },
+  "header_min_matches": 3,
+  "footer_markers": {
+    "records": ["total records", "record count"],
+    "units": ["total units", "total quantity"]
+  },
+  "sites": [
+    {"site_id": "FAC-NORTH", "site_name": "Riverbend North", "sort_order": 1,
+     "aliases": ["Riverbend North", "North", "North Branch"]},
+    {"site_id": "FAC-LAKESIDE", "site_name": "Riverbend Lakeside", "sort_order": 2,
+     "aliases": ["Riverbend Lakeside", "Lakeside", "Lakeside Branch"]},
+    {"site_id": "FAC-DOWNTOWN", "site_name": "Riverbend Downtown", "sort_order": 3,
+     "aliases": ["Riverbend Downtown", "Downtown", "Downtown Branch"]}
+  ],
+  "programs": [
+    {"program_id": "PANTRY", "program_name": "Food Pantry", "unit_label": "pounds of food", "sort_order": 1,
+     "aliases": ["Food Pantry", "Pantry"]},
+    {"program_id": "SWIM", "program_name": "Youth Swim Lessons", "unit_label": "lessons", "sort_order": 2,
+     "aliases": ["Youth Swim Lessons", "Swim Lessons"]},
+    {"program_id": "AFTERSCHOOL", "program_name": "After-School Club", "unit_label": "club days", "sort_order": 3,
+     "aliases": ["After-School Club", "After School Club", "Afterschool"]},
+    {"program_id": "SENIOR", "program_name": "Senior Wellness", "unit_label": "classes", "sort_order": 4,
+     "aliases": ["Senior Wellness", "Senior Fitness"]}
+  ],
+  "unmapped_id": "UNMAPPED",
+  "unmapped_name": "Not on the alias list yet",
+  "yes_values": ["y", "yes", "true", "1"]
+}

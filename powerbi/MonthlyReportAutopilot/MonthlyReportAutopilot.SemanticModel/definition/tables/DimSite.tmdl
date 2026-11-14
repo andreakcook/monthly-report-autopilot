@@ -1,0 +1,32 @@
+table DimSite
+	lineageTag: 75a57d64-1dd7-5eeb-a71a-f216b35c48b6
+
+	column site_id
+		dataType: string
+		lineageTag: 2ec8dbc8-2729-589a-8cdc-d04eb916a688
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column site_name
+		dataType: string
+		lineageTag: 90132086-b945-5e56-91c8-59dd769873da
+		summarizeBy: none
+		sourceColumn: site_name
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: 2e588836-70c7-590b-9712-5d9d0a7d7c29
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition DimSite = m
+		mode: import
+		source =
+				#table(type table [site_id = text, site_name = text, sort_order = Int64.Type], {
+				        {"FAC-NORTH", "Riverbend North", 1},
+				        {"FAC-LAKESIDE", "Riverbend Lakeside", 2},
+				        {"FAC-DOWNTOWN", "Riverbend Downtown", 3},
+				        {"UNMAPPED", "Not on the alias list yet", 99}
+				})

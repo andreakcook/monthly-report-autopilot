@@ -1,0 +1,26 @@
+// Staging query (not loaded): HeaderAliases
+[
+    #"service id" = "service_id",
+    #"svc id" = "service_id",
+    #"service" = "service_id",
+    #"service date" = "service_date",
+    #"date of service" = "service_date",
+    #"date" = "service_date",
+    #"site" = "site",
+    #"location" = "site",
+    #"branch" = "site",
+    #"program" = "program",
+    #"program name" = "program",
+    #"household id" = "household_id",
+    #"hh id" = "household_id",
+    #"household" = "household_id",
+    #"household size" = "household_size",
+    #"hh size" = "household_size",
+    #"service type" = "service_type",
+    #"type" = "service_type",
+    #"units" = "units",
+    #"qty" = "units",
+    #"quantity" = "units",
+    #"first visit" = "first_visit",
+    #"new household" = "first_visit"
+]

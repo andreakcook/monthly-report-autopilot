@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.3.0/schema.json",
+  "name": "audit_table",
+  "position": {
+    "x": 680,
+    "y": 406,
+    "z": 5,
+    "width": 576,
+    "height": 298,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LoadAudit"
+                    }
+                  },
+                  "Property": "source_file"
+                }
+              },
+              "queryRef": "LoadAudit.source_file",
+              "nativeQueryRef": "source_file",
+              "displayName": "File"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LoadAudit"
+                    }
+                  },
+                  "Property": "data_rows"
+                }
+              },
+              "queryRef": "LoadAudit.data_rows",
+              "nativeQueryRef": "data_rows",
+              "displayName": "Data rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LoadAudit"
+                    }
+                  },
+                  "Property": "duplicate_rows"
+                }
+              },
+              "queryRef": "LoadAudit.duplicate_rows",
+              "nativeQueryRef": "duplicate_rows",
+              "displayName": "Duplicates"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LoadAudit"
+                    }
+                  },
+                  "Property": "kept_rows"
+                }
+              },
+              "queryRef": "LoadAudit.kept_rows",
+              "nativeQueryRef": "kept_rows",
+              "displayName": "Kept"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LoadAudit"
+                    }
+                  },
+                  "Property": "control_records"
+                }
+              },
+              "queryRef": "LoadAudit.control_records",
+              "nativeQueryRef": "control_records",
+              "displayName": "Footer count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "File Ties"
+                }
+              },
+              "queryRef": "Report Measures.File Ties",
+              "nativeQueryRef": "File Ties"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Load check: every file against its own totals'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

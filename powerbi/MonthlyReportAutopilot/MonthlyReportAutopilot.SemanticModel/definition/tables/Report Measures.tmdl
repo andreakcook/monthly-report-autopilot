@@ -1,0 +1,160 @@
+table 'Report Measures'
+	lineageTag: 93cd4ec5-151b-5cdf-ba26-695cde7424ba
+
+	measure 'Households Served' = DISTINCTCOUNT ( FactService[household_id] )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 564f0f21-6eac-5a36-82e0-305ac396ad26
+
+	measure 'Services Delivered' = COUNTROWS ( FactService )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 5d9668c7-7954-5e1c-9b1a-48a03cd1db01
+
+	measure 'New Households' = CALCULATE ( DISTINCTCOUNT ( FactService[household_id] ), FactService[first_visit] = 1 )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 52cc1596-cc3c-5b98-8ac1-052aaec88e88
+
+	measure 'Units Delivered' = SUM ( FactService[units] )
+		formatString: #,0.0
+		displayFolder: Core
+		lineageTag: b3db6915-021a-5807-ae65-ba9339df6127
+
+	measure 'Households Target' = SUM ( FactTarget[households_target] )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: ef2115b7-f95e-5fb2-b340-0d7f7d4c18d5
+
+	measure 'Report Month Start' = VAR D = CALCULATE ( MAX ( FactService[service_date] ), REMOVEFILTERS ( DimProgram ), REMOVEFILTERS ( DimSite ) ) RETURN IF ( NOT ISBLANK ( D ), DATE ( YEAR ( D ), MONTH ( D ), 1 ) )
+		formatString: mmm yyyy
+		displayFolder: Report month
+		lineageTag: 2d75d382-4abc-560e-8faf-e176f3bae50f
+
+	measure 'Report Month Label' = FORMAT ( [Report Month Start], "mmmm yyyy" )
+		displayFolder: Report month
+		lineageTag: c78e68a8-f134-541d-bf06-64b0e4b98d0e
+
+	measure 'Prior Month Label' = FORMAT ( EDATE ( [Report Month Start], -1 ), "mmmm yyyy" )
+		displayFolder: Report month
+		lineageTag: 756dec93-8708-56a0-80b0-e9d9e5c88453
+
+	measure 'Households (Month)' = VAR S = [Report Month Start] RETURN CALCULATE ( [Households Served], DATESBETWEEN ( DimDate[Date], S, EOMONTH ( S, 0 ) ) )
+		formatString: #,0
+		displayFolder: Report month
+		lineageTag: a52bdbd5-2ae3-57be-aa60-d9981b4001f2
+
+	measure 'Households (Prior Month)' = VAR S = EDATE ( [Report Month Start], -1 ) RETURN CALCULATE ( [Households Served], DATESBETWEEN ( DimDate[Date], S, EOMONTH ( S, 0 ) ) )
+		formatString: #,0
+		displayFolder: Report month
+		lineageTag: 1ad6bf4b-08b8-5f19-be0e-36306cd14f32
+
+	measure 'Households Change' = IF ( ISBLANK ( [Households (Prior Month)] ), BLANK (), [Households (Month)] - [Households (Prior Month)] )
+		formatString: +#,0;-#,0;0
+		displayFolder: What changed
+		lineageTag: 757f0573-2f73-566c-a521-4ff00505e45c
+
+	measure 'Households Change %' = DIVIDE ( [Households Change], [Households (Prior Month)] )
+		formatString: +0%;-0%;0%
+		displayFolder: What changed
+		lineageTag: 009c3c05-558e-5acb-80de-1e456e399bfd
+
+	measure 'Services (Month)' = VAR S = [Report Month Start] RETURN CALCULATE ( [Services Delivered], DATESBETWEEN ( DimDate[Date], S, EOMONTH ( S, 0 ) ) )
+		formatString: #,0
+		displayFolder: Report month
+		lineageTag: 178deeee-301f-5304-b0af-b7d1da5bde94
+
+	measure 'Services (Prior Month)' = VAR S = EDATE ( [Report Month Start], -1 ) RETURN CALCULATE ( [Services Delivered], DATESBETWEEN ( DimDate[Date], S, EOMONTH ( S, 0 ) ) )
+		formatString: #,0
+		displayFolder: Report month
+		lineageTag: 4a396ab6-0de2-5510-950a-bec5b92ee271
+
+	measure 'Services Change' = IF ( ISBLANK ( [Services (Prior Month)] ), BLANK (), [Services (Month)] - [Services (Prior Month)] )
+		formatString: +#,0;-#,0;0
+		displayFolder: What changed
+		lineageTag: 0cccc6d8-935b-5a52-b1ac-c507198e0c4d
+
+	measure 'New Households (Month)' = VAR S = [Report Month Start] RETURN CALCULATE ( [New Households], DATESBETWEEN ( DimDate[Date], S, EOMONTH ( S, 0 ) ) )
+		formatString: #,0
+		displayFolder: Report month
+		lineageTag: 5b475673-0616-5275-8322-215224775f63
+
+	measure 'Units (Month)' = VAR S = [Report Month Start] RETURN CALCULATE ( [Units Delivered], DATESBETWEEN ( DimDate[Date], S, EOMONTH ( S, 0 ) ) )
+		formatString: #,0.0
+		displayFolder: Report month
+		lineageTag: 64b75e2d-b25f-574d-b8bb-0ae9aa55beca
+
+	measure 'Pounds of Food (Month)' = CALCULATE ( [Units (Month)], DimProgram[program_id] = "PANTRY" )
+		formatString: #,0
+		displayFolder: Report month
+		lineageTag: ac5527bb-cdd9-5062-a3c4-2368359bf54c
+
+	measure 'Target (Month)' = VAR S = [Report Month Start] RETURN CALCULATE ( [Households Target], DATESBETWEEN ( DimDate[Date], S, EOMONTH ( S, 0 ) ) )
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: f5265e39-c283-5923-8db2-8f06263fbcc1
+
+	measure 'Target Status' = IF ( ISBLANK ( [Target (Month)] ), BLANK (), IF ( [Households (Month)] >= [Target (Month)], "At or above target", "Building toward target" ) )
+		displayFolder: Targets
+		lineageTag: 5265332c-a950-59d8-ba28-30e9683e01dc
+
+	measure 'Programs at Target' = COUNTROWS ( FILTER ( VALUES ( DimProgram[program_id] ), NOT ISBLANK ( [Target (Month)] ) && [Households (Month)] >= [Target (Month)] ) ) + 0
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: a69f22a3-f64e-599b-a383-95097fd4965a
+
+	measure 'Programs with Target' = COUNTROWS ( FILTER ( VALUES ( DimProgram[program_id] ), NOT ISBLANK ( [Target (Month)] ) ) ) + 0
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: a9461ceb-381f-5209-8229-821de4b281c3
+
+	measure 'Wins Headline' = FORMAT ( [Programs at Target], "0" ) & " of " & FORMAT ( [Programs with Target], "0" ) & " programs at or above their household target in " & [Report Month Label]
+		displayFolder: Headlines
+		lineageTag: dd81d1db-e491-5274-8439-75abc8af18c5
+
+	measure 'Change Headline' = VAR C = [Households Change %] RETURN IF ( ISBLANK ( C ), "No prior month to compare with", "Households served " & IF ( C >= 0, "up ", "down " ) & FORMAT ( ABS ( C ), "0%" ) & " from " & [Prior Month Label] )
+		displayFolder: Headlines
+		lineageTag: c314a5e5-882f-5c9b-af5c-df613d7766ff
+
+	measure 'Note This Month' = IF ( MAX ( MonthlyNote[month_start] ) = [Report Month Start], "This month" )
+		displayFolder: What changed
+		lineageTag: 3da5ee7f-caa6-5372-af04-b2afef0b7950
+
+	measure 'Files Loaded' = COUNTROWS ( LoadAudit )
+		formatString: #,0
+		displayFolder: Load check
+		lineageTag: 3bfca63d-9000-58dc-a91d-0529948ef8ae
+
+	measure 'Rows Kept' = SUM ( LoadAudit[kept_rows] )
+		formatString: #,0
+		displayFolder: Load check
+		lineageTag: 81c9aec8-00ff-5ad7-9e2d-efecd2c31ba2
+
+	measure 'Duplicates Set Aside' = SUM ( LoadAudit[duplicate_rows] )
+		formatString: #,0
+		displayFolder: Load check
+		lineageTag: eaad2c99-f1df-5210-b469-4bcb62335f23
+
+	measure 'Rows Needing a Look' = SUM ( LoadAudit[unmapped_rows] ) + SUM ( LoadAudit[missing_units_rows] ) + SUM ( LoadAudit[missing_id_rows] )
+		formatString: #,0
+		displayFolder: Load check
+		lineageTag: cacc60a4-c470-51bc-8db1-82fff235bb3b
+
+	measure 'File Ties' = IF ( HASONEVALUE ( LoadAudit[source_file] ), IF ( SUM ( LoadAudit[ties] ) = 1, "Ties", "Check this file" ) )
+		displayFolder: Load check
+		lineageTag: f5bfc170-5bd3-5771-8a18-cd35bccff7e1
+
+	measure 'Load Check' = VAR Off = [Files Loaded] - SUM ( LoadAudit[ties] ) RETURN IF ( Off = 0, "Every file ties to its own export totals", FORMAT ( Off, "0" ) & " file(s) need a look before this goes out" )
+		displayFolder: Load check
+		lineageTag: 56f62f77-a8c6-5072-ae3e-cb0c02196f9c
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: f92ec5c0-fb34-58dd-af7b-593bdbfbd669
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Report Measures' = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})

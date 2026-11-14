@@ -1,0 +1,324 @@
+expression SharePointSiteUrl = "https://contoso.sharepoint.com/sites/ProgramReporting" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 97d5d6f4-3fb7-5245-bbf0-0b1f8fb04d3f
+
+	annotation PBI_ResultType = Text
+
+expression ExportFolderName = "Shared Documents/Monthly Report Autopilot Sample" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 902477f2-2f3d-559e-80d6-b2dd1daa38c7
+
+	annotation PBI_ResultType = Text
+
+expression HeaderAliases =
+		[
+		    #"service id" = "service_id",
+		    #"svc id" = "service_id",
+		    #"service" = "service_id",
+		    #"service date" = "service_date",
+		    #"date of service" = "service_date",
+		    #"date" = "service_date",
+		    #"site" = "site",
+		    #"location" = "site",
+		    #"branch" = "site",
+		    #"program" = "program",
+		    #"program name" = "program",
+		    #"household id" = "household_id",
+		    #"hh id" = "household_id",
+		    #"household" = "household_id",
+		    #"household size" = "household_size",
+		    #"hh size" = "household_size",
+		    #"service type" = "service_type",
+		    #"type" = "service_type",
+		    #"units" = "units",
+		    #"qty" = "units",
+		    #"quantity" = "units",
+		    #"first visit" = "first_visit",
+		    #"new household" = "first_visit"
+		]
+	lineageTag: d34f9f60-5687-5fb6-9b54-9e806a48a21a
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression SiteAliases =
+		[
+		    #"riverbend north" = "FAC-NORTH",
+		    #"north" = "FAC-NORTH",
+		    #"north branch" = "FAC-NORTH",
+		    #"riverbend lakeside" = "FAC-LAKESIDE",
+		    #"lakeside" = "FAC-LAKESIDE",
+		    #"lakeside branch" = "FAC-LAKESIDE",
+		    #"riverbend downtown" = "FAC-DOWNTOWN",
+		    #"downtown" = "FAC-DOWNTOWN",
+		    #"downtown branch" = "FAC-DOWNTOWN"
+		]
+	lineageTag: 4779cf06-53bb-567c-bef8-3ac3567c3264
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression ProgramAliases =
+		[
+		    #"food pantry" = "PANTRY",
+		    #"pantry" = "PANTRY",
+		    #"youth swim lessons" = "SWIM",
+		    #"swim lessons" = "SWIM",
+		    #"after school club" = "AFTERSCHOOL",
+		    #"afterschool" = "AFTERSCHOOL",
+		    #"senior wellness" = "SENIOR",
+		    #"senior fitness" = "SENIOR"
+		]
+	lineageTag: 07323c50-ac7e-5e66-b754-ac999f6c7050
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression CleaningSettings =
+		[
+		    ServiceLogMatch = "servicelog",
+		    TargetsMatch = "programtargets",
+		    Extension = ".xlsx",
+		    SkipPrefix = "~$",
+		    HeaderMinMatches = 3,
+		    FooterRecords = {"total records", "record count"},
+		    FooterUnits = {"total units", "total quantity"},
+		    YesValues = {"y", "yes", "true", "1"},
+		    UnmappedId = "UNMAPPED",
+		    CanonicalColumns = {"service_id", "service_date", "site", "program", "household_id", "household_size", "service_type", "units", "first_visit"}
+		]
+	lineageTag: 7b9ae076-c37b-5558-b76b-dfe370a6dc76
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression fnNormText =
+		(value as any) as text =>
+		let
+		    AsText = if value = null then "" else Text.Lower(Text.Trim(Text.From(value, "en-US"))),
+		    Parts = Text.SplitAny(AsText, " _-?#:./()"),
+		    Kept = List.Select(Parts, each _ <> "")
+		in
+		    Text.Combine(Kept, " ")
+	lineageTag: 4006ff8f-ccf6-5cb1-9d18-eca4286905f9
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnCompactName =
+		(name as text) as text =>
+		    Text.Select(Text.Lower(name), {"a".."z", "0".."9"})
+	lineageTag: 81f95126-f5dd-5c84-af5d-6e149e50bb90
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnAsText =
+		(value as any) as text =>
+		    if value = null then "" else Text.Trim(Text.From(value, "en-US"))
+	lineageTag: b2c1285b-8511-5967-9bcb-6261cc2362a7
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnParseNumber =
+		(value as any) as nullable number =>
+		    if value = null then null
+		    else if Value.Is(value, type number) then value
+		    else
+		        let
+		            T = Text.Trim(Text.From(value, "en-US")),
+		            Kept = Text.Select(T, {"0".."9", ".", "-"}),
+		            Number = if List.Contains({"", "-", ".", "-."}, Kept) then null else Number.FromText(Kept, "en-US"),
+		            Bracketed = Text.StartsWith(T, "(") and Text.EndsWith(T, ")")
+		        in
+		            if Number = null then null else if Bracketed then -Number.Abs(Number) else Number
+	lineageTag: 90ec57a3-5d34-5b8c-8b38-212ff20dd9e3
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnParseDate =
+		(value as any) as nullable date =>
+		    // Excel can hand back a real date, a date-time, or the date's serial number; Date.From reads all three.
+		    // Only text needs parsing.
+		    if value = null then null
+		    else if not Value.Is(value, type text) then Date.From(value)
+		    else
+		        let
+		            T = Text.Trim(Text.From(value, "en-US")),
+		            Parts = Text.Split(T, "/"),
+		            Year = if List.Count(Parts) = 3 then Number.FromText(Parts{2}) else null
+		        in
+		            if T = "" then null
+		            else if List.Count(Parts) = 3 then
+		                #date(if Year < 100 then 2000 + Year else Year, Number.FromText(Parts{0}), Number.FromText(Parts{1}))
+		            else Date.FromText(T, [Format = "yyyy-MM-dd", Culture = "en-US"])
+	lineageTag: e21b5e8b-0c1a-5eb4-9397-0f2677d93c0e
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnIsBlank =
+		(row as list) as logical =>
+		    List.AllTrue(List.Transform(row, each _ = null or Text.Trim(Text.From(_, "en-US")) = ""))
+	lineageTag: e93e9701-ba8f-5f37-9b7d-85bfcc129058
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnFindHeader =
+		(rows as list) as nullable number =>
+		let
+		    Counts = List.Transform(rows, (row) => List.Count(List.Select(row, each Record.HasFields(HeaderAliases, fnNormText(_))))),
+		    Position = List.PositionOf(List.Transform(Counts, each _ >= CleaningSettings[HeaderMinMatches]), true)
+		in
+		    if Position < 0 then null else Position
+	lineageTag: b04b499f-5f34-53a5-bbbd-8d5ac1a13077
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnFooterKind =
+		(row as list) as nullable text =>
+		let
+		    First = fnNormText(if List.Count(row) > 0 then row{0} else null),
+		    IsRecords = List.AnyTrue(List.Transform(CleaningSettings[FooterRecords], each Text.StartsWith(First, _))),
+		    IsUnits = List.AnyTrue(List.Transform(CleaningSettings[FooterUnits], each Text.StartsWith(First, _)))
+		in
+		    if First = "" then null else if IsRecords then "records" else if IsUnits then "units" else null
+	lineageTag: 29f4660e-43ca-5715-b60b-f10552ad855e
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnFooterValue =
+		(row as list) as nullable number =>
+		    List.First(List.RemoveNulls(List.Transform(List.Skip(row, 1), fnParseNumber)), null)
+	lineageTag: 59bac757-89aa-57f6-8f7a-428444946b51
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression fnReadServiceLog =
+		(content as binary, fileName as text, fileOrder as number) as table =>
+		let
+		    // 1. Use the first sheet that has a recognizable header row, wherever it sits.
+		    Book = Excel.Workbook(content, null, true),
+		    Sheets = Table.SelectRows(Book, each [Kind] = "Sheet"),
+		    Candidates = List.Transform(Table.ToRecords(Sheets), (s) =>
+		        let Rows = Table.ToRows(s[Data]) in [Name = s[Name], Rows = Rows, HeaderAt = fnFindHeader(Rows)]),
+		    Chosen = List.First(List.Select(Candidates, each [HeaderAt] <> null), null),
+		    Checked = if Chosen = null
+		        then error Error.Record("ExportFormatError", fileName & ": no sheet has a header row with enough known column names")
+		        else Chosen,
+		    // 2. Map each header through the alias list. Unknown columns map to null and are dropped.
+		    Columns = List.Transform(Checked[Rows]{Checked[HeaderAt]}, each Record.FieldOrDefault(HeaderAliases, fnNormText(_), null)),
+		    Body = List.Skip(Checked[Rows], Checked[HeaderAt] + 1),
+		    Numbered = List.Zip({List.Numbers(1, List.Count(Body)), Body}),
+		    // 3. Sort each row into blank, footer (the file's own control totals) or data.
+		    Classified = List.Transform(Numbered, (pair) =>
+		        let
+		            Raw = pair{1},
+		            Footer = if fnIsBlank(Raw) then null else fnFooterKind(Raw),
+		            Kind = if fnIsBlank(Raw) then "blank" else if Footer <> null then "footer_" & Footer else "data",
+		            Values = List.Transform(CleaningSettings[CanonicalColumns], (name) =>
+		                let P = List.PositionOf(Columns, name) in if P >= 0 and P < List.Count(Raw) then Raw{P} else null)
+		        in
+		            {fileName, fileOrder, Checked[Name], Checked[HeaderAt], pair{0}, Kind,
+		             if Footer <> null then fnFooterValue(Raw) else null} & Values),
+		    Result = Table.FromRows(Classified,
+		        {"source_file", "file_order", "sheet_used", "title_rows", "row_number", "row_kind", "footer_value"}
+		        & CleaningSettings[CanonicalColumns])
+		in
+		    Result
+	lineageTag: 426a9557-4b85-5187-9444-4355542c9cb3
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+expression ExportFiles =
+		let
+		    // Open the export folder directly: library, then each folder in the path. Listing only this
+		    // folder keeps refresh fast on a busy site. No gateway needed for scheduled refresh.
+		    Libraries = SharePoint.Contents(SharePointSiteUrl, [ApiVersion = 15]),
+		    Path = List.Select(Text.Split(ExportFolderName, "/"), each _ <> ""),
+		    Folder = List.Accumulate(Path, Libraries, (table, name) => table{[Name = name]}[Content]),
+		    FilesOnly = Table.SelectRows(Folder, each Value.Is([Content], type binary))
+		in
+		    FilesOnly
+	lineageTag: a25f6302-3cc3-518a-b082-4465a9203350
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression ServiceLogRows =
+		let
+		    // Every Service Log file in the folder, in lower-case name order, read and classified.
+		    Files = Table.SelectRows(ExportFiles, each
+		        Text.EndsWith(Text.Lower([Name]), CleaningSettings[Extension])
+		        and not Text.StartsWith([Name], CleaningSettings[SkipPrefix])
+		        and Text.Contains(fnCompactName([Name]), CleaningSettings[ServiceLogMatch])),
+		    Keyed = Table.AddColumn(Files, "NameKey", each Text.Lower([Name]), type text),
+		    Sorted = Table.Sort(Keyed, (a, b) => Comparer.Ordinal(a[NameKey], b[NameKey])),
+		    Ordered = Table.AddIndexColumn(Sorted, "FileOrder", 1, 1, Int64.Type),
+		    Read = Table.AddColumn(Ordered, "Rows", each fnReadServiceLog([Content], [Name], [FileOrder])),
+		    Combined = Table.Combine(Read[Rows])
+		in
+		    Table.Buffer(Combined)
+	lineageTag: f59ed68e-33da-56b9-96a1-2676181296b9
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression ServiceRowsFlagged =
+		let
+		    // 4. Parse the data rows. 5. Keep the first copy of each Service ID across files.
+		    Data = Table.SelectRows(ServiceLogRows, each [row_kind] = "data"),
+		    Parsed = Table.FromRecords(List.Transform(Table.ToRecords(Data), (r) => [
+		        service_id = fnAsText(r[service_id]),
+		        service_date = fnParseDate(r[service_date]),
+		        site_id = Record.FieldOrDefault(SiteAliases, fnNormText(r[site]), CleaningSettings[UnmappedId]),
+		        program_id = Record.FieldOrDefault(ProgramAliases, fnNormText(r[program]), CleaningSettings[UnmappedId]),
+		        household_id = fnAsText(r[household_id]),
+		        household_size = let N = fnParseNumber(r[household_size]) in if N = null then null else Int64.From(N),
+		        service_type = fnAsText(r[service_type]),
+		        units = fnParseNumber(r[units]),
+		        first_visit = if List.Contains(CleaningSettings[YesValues], fnNormText(r[first_visit])) then 1 else 0,
+		        source_file = r[source_file],
+		        file_order = r[file_order],
+		        row_number = r[row_number]
+		    ]), type table [service_id = text, service_date = date, site_id = text, program_id = text,
+		        household_id = text, household_size = nullable Int64.Type, service_type = text,
+		        units = nullable number, first_visit = Int64.Type, source_file = text,
+		        file_order = Int64.Type, row_number = Int64.Type]),
+		    Sorted = Table.Sort(Parsed, {{"file_order", Order.Ascending}, {"row_number", Order.Ascending}}),
+		    Indexed = Table.AddIndexColumn(Sorted, "load_index", 0, 1, Int64.Type),
+		    // A row with no Service ID cannot be matched, so it is kept and counted as needing a look.
+		    WithId = Table.SelectRows(Indexed, each [service_id] <> ""),
+		    FirstCopy = Table.Group(WithId, {"service_id"}, {{"keep_index", each List.Min([load_index]), Int64.Type}}),
+		    KeepIndex = Table.Buffer(Table.SelectColumns(FirstCopy, {"keep_index"})),
+		    // A flat join (hash match), not a nested one, so this stays fast as the months add up.
+		    Joined = Table.Join(Indexed, "load_index", KeepIndex, "keep_index", JoinKind.LeftOuter),
+		    Flagged = Table.AddColumn(Joined, "is_duplicate", each [service_id] <> "" and [keep_index] = null, type logical)
+		in
+		    Table.Buffer(Table.RemoveColumns(Flagged, {"keep_index"}))
+	lineageTag: dd028b5f-e42d-5599-b9d7-93a7880df702
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression TargetsWorkbook =
+		let
+		    // Every targets workbook in the folder (one per fiscal year is fine), read as workbooks.
+		    Files = Table.SelectRows(ExportFiles, each
+		        Text.Contains(fnCompactName([Name]), CleaningSettings[TargetsMatch])
+		        and Text.EndsWith(Text.Lower([Name]), CleaningSettings[Extension])
+		        and not Text.StartsWith([Name], CleaningSettings[SkipPrefix])),
+		    Checked = if Table.RowCount(Files) = 0
+		        then error Error.Record("ExportFormatError", "No targets workbook found (a file named like Program Targets FY27.xlsx)")
+		        else Files
+		in
+		    List.Transform(Checked[Content], each Excel.Workbook(_, true, true))
+	lineageTag: f53a9c3c-1e94-57df-a590-c238eaf706c5
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table

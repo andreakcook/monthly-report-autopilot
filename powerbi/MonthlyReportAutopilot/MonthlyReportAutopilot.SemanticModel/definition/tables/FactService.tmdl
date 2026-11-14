@@ -1,0 +1,77 @@
+table FactService
+	lineageTag: 397ad334-ec05-55fa-8f53-f63348a11243
+
+	column service_id
+		dataType: string
+		lineageTag: 11283c38-6c30-5934-9bc2-c9daac040392
+		summarizeBy: none
+		sourceColumn: service_id
+
+	column service_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 97e83dd8-cd0a-51a0-965c-82a57801805c
+		summarizeBy: none
+		sourceColumn: service_date
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: 8a2f84c0-05e0-55fe-9647-b74a7bc3613c
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column program_id
+		dataType: string
+		isHidden
+		lineageTag: 84aba7c7-e838-5220-b83b-2744a85fc09b
+		summarizeBy: none
+		sourceColumn: program_id
+
+	column household_id
+		dataType: string
+		lineageTag: 7503539b-a215-5a94-82a6-56a20396661c
+		summarizeBy: none
+		sourceColumn: household_id
+
+	column household_size
+		dataType: int64
+		lineageTag: 16e21871-75e2-5a25-85b0-0c082644b113
+		summarizeBy: none
+		sourceColumn: household_size
+
+	column service_type
+		dataType: string
+		lineageTag: 8672b464-70ff-5f38-a019-69828515e50c
+		summarizeBy: none
+		sourceColumn: service_type
+
+	column units
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 89645e43-74f5-5d3a-9c4f-b86df3c827db
+		summarizeBy: sum
+		sourceColumn: units
+
+	column first_visit
+		dataType: int64
+		lineageTag: d7d428f8-2d2e-5342-8380-1e67472281ab
+		summarizeBy: none
+		sourceColumn: first_visit
+
+	column source_file
+		dataType: string
+		lineageTag: b717c126-c585-5c79-b211-ac6935017ff9
+		summarizeBy: none
+		sourceColumn: source_file
+
+	partition FactService = m
+		mode: import
+		source =
+				let
+				    Kept = Table.SelectRows(ServiceRowsFlagged, each not [is_duplicate]),
+				    Columns = Table.SelectColumns(Kept, {"service_id", "service_date", "site_id", "program_id", "household_id",
+				        "household_size", "service_type", "units", "first_visit", "source_file"})
+				in
+				    Columns

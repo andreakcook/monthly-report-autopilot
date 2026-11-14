@@ -1,0 +1,37 @@
+table FactTarget
+	lineageTag: f18c6053-dbe9-5631-86ba-591481e3f366
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 77a999ec-31ab-5f94-a0c3-40f2c6fa2607
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column program_id
+		dataType: string
+		isHidden
+		lineageTag: 16f943de-7441-54b0-8574-a03797a350b9
+		summarizeBy: none
+		sourceColumn: program_id
+
+	column households_target
+		dataType: int64
+		lineageTag: ab1916b1-a089-5c64-b3c9-11a52783ef12
+		summarizeBy: none
+		sourceColumn: households_target
+
+	partition FactTarget = m
+		mode: import
+		source =
+				let
+				    Sheet = Table.Combine(List.Transform(TargetsWorkbook, each _{[Item = "Targets", Kind = "Sheet"]}[Data])),
+				    Filled = Table.SelectRows(Sheet, each [Month] <> null),
+				    Rows = List.Transform(Table.ToRecords(Filled), (r) => [
+				        month_start = fnParseDate(r[Month]),
+				        program_id = Record.FieldOrDefault(ProgramAliases, fnNormText(r[Program]), CleaningSettings[UnmappedId]),
+				        households_target = Int64.From(r[Households Target])
+				    ])
+				in
+				    Table.FromRecords(Rows, type table [month_start = date, program_id = text, households_target = Int64.Type])

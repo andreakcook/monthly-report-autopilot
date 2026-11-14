@@ -1,0 +1,8 @@
+source_file,sheet_used,title_rows,blank_rows,footer_rows,data_rows,control_records,control_units,raw_units,duplicate_rows,kept_rows,kept_units,unmapped_rows,missing_units_rows,missing_id_rows,ties
+service log - july 2026 FINAL.xlsx,Export,0,1,2,1256,1256.0,22386.5,22386.5,0,1256,22386.5,0,0,0,1
+Service Log Aug 2026.xlsx,Service Log,3,16,2,1327,1327.0,23330.0,23330.0,0,1327,23330.0,0,0,0,1
+Service Log Aug 2026_resent.xlsx,Service Log,3,16,2,1327,1327.0,23330.0,23330.0,1327,0,0.0,0,0,0,1
+Service Log May 2026.xlsx,Service Log,3,1,2,1636,1636.0,21504.5,21504.5,0,1636,21504.5,0,0,0,1
+Service Log Oct 2026.xlsx,Service Log,3,1,2,1929,1929.0,25363.0,25363.0,0,1929,25363.0,0,6,0,1
+Service Log Sep 2026.xlsx,Service Log,3,1,2,1784,1784.0,23490.5,23490.5,75,1709,22451.5,0,0,0,1
+ServiceLog_2026-06.xlsx,Sheet1,0,0,2,1258,1258.0,22392.5,22392.5,0,1258,22392.5,0,0,0,1

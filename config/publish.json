@@ -1,0 +1,5 @@
+{
+  "_about": "Filled in after the report is published. publish_to_web_url is the public link from File > Embed report > Publish to web in the Power BI service.",
+  "publish_to_web_url": null,
+  "refresh_schedule": {"days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "times": ["06:00"], "time_zone": "Eastern Standard Time"}
+}

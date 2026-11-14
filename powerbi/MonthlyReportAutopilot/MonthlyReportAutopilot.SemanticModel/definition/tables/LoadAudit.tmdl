@@ -1,0 +1,152 @@
+table LoadAudit
+	lineageTag: 6af0d733-f107-52c6-ad3d-98ab2e2dc31a
+
+	column source_file
+		dataType: string
+		lineageTag: 6002a7b8-1102-5196-a640-b1d8b23e54e4
+		summarizeBy: none
+		sourceColumn: source_file
+
+	column file_order
+		dataType: int64
+		lineageTag: 7ec7833f-f6ea-520d-93a6-52900e1a84e6
+		summarizeBy: none
+		sourceColumn: file_order
+
+	column sheet_used
+		dataType: string
+		lineageTag: b8374e1d-79c7-5942-95bb-d93c643810c5
+		summarizeBy: none
+		sourceColumn: sheet_used
+
+	column title_rows
+		dataType: int64
+		lineageTag: 59718d19-5a08-56b7-a034-52dafb88240d
+		summarizeBy: none
+		sourceColumn: title_rows
+
+	column blank_rows
+		dataType: int64
+		lineageTag: 3a306c6b-eeb9-5443-a117-fa0ba889562e
+		summarizeBy: none
+		sourceColumn: blank_rows
+
+	column footer_rows
+		dataType: int64
+		lineageTag: 7c56bbc9-42bb-5a96-92c8-6849f6a562c8
+		summarizeBy: none
+		sourceColumn: footer_rows
+
+	column data_rows
+		dataType: int64
+		lineageTag: 3f136661-228d-587c-b2c4-e09ef62bec02
+		summarizeBy: none
+		sourceColumn: data_rows
+
+	column control_records
+		dataType: double
+		formatString: #,0
+		lineageTag: 159990b5-1a54-5f4b-9311-02520c5530da
+		summarizeBy: none
+		sourceColumn: control_records
+
+	column control_units
+		dataType: double
+		formatString: #,0.0
+		lineageTag: abb56882-86c7-529d-814d-43621ae033a3
+		summarizeBy: none
+		sourceColumn: control_units
+
+	column raw_units
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5e4f414d-7726-59cd-924b-e867076e3d62
+		summarizeBy: none
+		sourceColumn: raw_units
+
+	column duplicate_rows
+		dataType: int64
+		lineageTag: ea33d898-06c2-5f1e-84c2-6a54f7759d14
+		summarizeBy: none
+		sourceColumn: duplicate_rows
+
+	column kept_rows
+		dataType: int64
+		lineageTag: 8fcd8774-f308-50d2-8518-47a434e46676
+		summarizeBy: none
+		sourceColumn: kept_rows
+
+	column kept_units
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d4c27295-40e1-5f17-a97e-074eb46e38be
+		summarizeBy: none
+		sourceColumn: kept_units
+
+	column unmapped_rows
+		dataType: int64
+		lineageTag: 23cd3d7a-6fd4-50e5-b602-1ebcbd9e5724
+		summarizeBy: none
+		sourceColumn: unmapped_rows
+
+	column missing_units_rows
+		dataType: int64
+		lineageTag: 64172d6c-e3ae-5898-a322-1f579f4a06a1
+		summarizeBy: none
+		sourceColumn: missing_units_rows
+
+	column missing_id_rows
+		dataType: int64
+		lineageTag: 762fd628-faea-5c38-aa3a-4eb47a48df83
+		summarizeBy: none
+		sourceColumn: missing_id_rows
+
+	column ties
+		dataType: int64
+		lineageTag: fa9ee251-1d65-5367-abc4-18d8f3e1ac40
+		summarizeBy: none
+		sourceColumn: ties
+
+	partition LoadAudit = m
+		mode: import
+		source =
+				let
+				    // 6. One row per file: what was read, what was set aside, and whether it ties to the file's own footer.
+				    // Two group-bys over tables already read, so each file is read once, not once per file.
+				    Unmapped = CleaningSettings[UnmappedId],
+				    RowKinds = Table.Group(ServiceLogRows, {"source_file", "file_order", "sheet_used", "title_rows"}, {
+				        {"blank_rows", each List.Count(List.Select([row_kind], (k) => k = "blank")), Int64.Type},
+				        {"footer_rows", each List.Count(List.Select([row_kind], (k) => Text.StartsWith(k, "footer_"))), Int64.Type},
+				        {"control_records", each List.Last(Table.SelectRows(_, (r) => r[row_kind] = "footer_records")[footer_value], null), type nullable number},
+				        {"control_units", each List.Last(Table.SelectRows(_, (r) => r[row_kind] = "footer_units")[footer_value], null), type nullable number}}),
+				    DataCounts = Table.Group(ServiceRowsFlagged, {"source_file"}, {
+				        {"data_rows", each Table.RowCount(_), Int64.Type},
+				        {"raw_units", each Number.Round(List.Sum(List.RemoveNulls([units])) ?? 0, 2), type number},
+				        {"duplicate_rows", each List.Count(List.Select([is_duplicate], (d) => d)), Int64.Type},
+				        {"kept_rows", each List.Count(List.Select([is_duplicate], (d) => not d)), Int64.Type},
+				        {"kept_units", each Number.Round(List.Sum(List.RemoveNulls(Table.SelectRows(_, (r) => not r[is_duplicate])[units])) ?? 0, 2), type number},
+				        {"unmapped_rows", each Table.RowCount(Table.SelectRows(_, (r) => r[site_id] = Unmapped or r[program_id] = Unmapped)), Int64.Type},
+				        {"missing_units_rows", each List.Count(List.Select([units], (u) => u = null)), Int64.Type},
+				        {"missing_id_rows", each List.Count(List.Select([service_id], (i) => i = "")), Int64.Type}}),
+				    Joined = Table.NestedJoin(RowKinds, {"source_file"}, DataCounts, {"source_file"}, "Data", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "Data", {"data_rows", "raw_units", "duplicate_rows", "kept_rows",
+				        "kept_units", "unmapped_rows", "missing_units_rows", "missing_id_rows"}),
+				    ZeroFilled = Table.ReplaceValue(Expanded, null, 0, Replacer.ReplaceValue, {"data_rows", "raw_units",
+				        "duplicate_rows", "kept_rows", "kept_units", "unmapped_rows", "missing_units_rows", "missing_id_rows"}),
+				    Ordered = Table.SelectColumns(ZeroFilled, {"source_file", "file_order", "sheet_used", "title_rows", "blank_rows",
+				        "footer_rows", "data_rows", "control_records", "control_units", "raw_units", "duplicate_rows", "kept_rows",
+				        "kept_units", "unmapped_rows", "missing_units_rows", "missing_id_rows"}),
+				    Ties = Table.AddColumn(Ordered, "ties", each
+				        if [control_records] <> null and [control_units] <> null
+				            and [data_rows] = [control_records]
+				            and Number.Abs([raw_units] - [control_units]) < 0.01
+				            and [kept_rows] + [duplicate_rows] = [data_rows]
+				        then 1 else 0, Int64.Type),
+				    Typed = Table.TransformColumnTypes(Ties, {{"source_file", type text}, {"file_order", Int64.Type},
+				        {"sheet_used", type text}, {"title_rows", Int64.Type}, {"blank_rows", Int64.Type}, {"footer_rows", Int64.Type},
+				        {"data_rows", Int64.Type}, {"control_records", type number}, {"control_units", type number},
+				        {"raw_units", type number}, {"duplicate_rows", Int64.Type}, {"kept_rows", Int64.Type},
+				        {"kept_units", type number}, {"unmapped_rows", Int64.Type}, {"missing_units_rows", Int64.Type},
+				        {"missing_id_rows", Int64.Type}})
+				in
+				    Typed

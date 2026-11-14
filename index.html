@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Report Autopilot</title>
+<meta name="description" content="Fictional community center: six messy monthly Excel exports cleaned the same way every time, then a two-page monthly report that leads with wins.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root {
+  --navy: #16304A; --teal: #22C0B2; --teal-text: #0D7A72; --coral: #FD6846;
+  --body: #33475B; --muted: #5E6B85; --line: #E3E6EC; --ground: #FAF8F4; --card: #FFFFFF; --sand: #F2EEE7;
+  --watch: #8A5A00; --watch-bg: #FFF4DC; --strong-bg: #E3F6F3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--body); font: 16px/1.5 "DM Sans", system-ui, sans-serif; }
+header { background: var(--navy); color: #fff; padding: 28px 16px 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+header .wrap { padding: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #A9DCD6; margin: 0 0 6px; }
+h1 { font: italic 600 clamp(26px, 4vw, 38px)/1.15 "Cormorant Garamond", Georgia, serif; margin: 0 0 10px; max-width: 900px; }
+.meta { font-size: 14px; color: #D4DAE3; margin: 0 0 14px; max-width: 860px; }
+.meta a { color: #fff; }
+.bar-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav button { font: 500 15px "DM Sans", sans-serif; color: #D4DAE3; background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; cursor: pointer; }
+nav button[aria-selected="true"] { color: #fff; border-bottom-color: var(--teal); }
+label.month { font-size: 14px; color: #D4DAE3; padding-bottom: 8px; }
+select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--body); margin-left: 6px; }
+nav button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+main { padding: 24px 0 48px; }
+h2 { font: 600 26px/1.2 "Cormorant Garamond", Georgia, serif; color: var(--navy); margin: 28px 0 10px; }
+.headline { background: var(--strong-bg); border-left: 4px solid var(--teal-text); border-radius: 8px; padding: 14px 18px; font-size: 18px; color: var(--navy); font-weight: 500; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.big { font: 700 34px/1 "DM Sans", sans-serif; color: var(--navy); }
+.small { font-size: 13px; color: var(--muted); }
+.up { color: var(--teal-text); font-weight: 700; }
+.down { color: var(--muted); font-weight: 700; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.chip.good { background: var(--strong-bg); color: var(--teal-text); }
+.chip.build { background: var(--watch-bg); color: var(--watch); }
+.two { display: grid; gap: 14px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.table-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child, th.l, td.l { text-align: left; }
+thead th { background: var(--navy); color: #fff; font-weight: 500; }
+td.wrap-cell { white-space: normal; min-width: 240px; text-align: left; }
+.hbar { display: grid; grid-template-columns: 170px 1fr 64px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.hbar .track { background: var(--line); border-radius: 4px; height: 18px; position: relative; }
+.hbar .fill { background: var(--navy); height: 18px; border-radius: 4px; position: absolute; top: 0; }
+.hbar .fill.pos { background: var(--teal-text); }
+.hbar .fill.neg { background: #A9B1C1; }
+.trend { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 8px; }
+.trend div { flex: 1; text-align: center; font-size: 12px; color: var(--muted); }
+.trend span { display: block; background: var(--navy); border-radius: 4px 4px 0 0; margin-bottom: 4px; }
+.trend b { display: block; color: var(--navy); font-size: 13px; }
+.check { border-left: 4px solid var(--teal-text); }
+.note { font-size: 14px; color: var(--muted); max-width: 860px; }
+footer { border-top: 1px solid var(--line); padding: 18px 0 32px; font-size: 13px; color: var(--muted); }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } .hbar { grid-template-columns: 110px 1fr 52px; } .big { font-size: 28px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Riverbend Community Center · fictional sample data</p>
+    <h1>The monthly program report, built once and refreshed on its own.</h1>
+    <p class="meta">Six monthly Excel exports, each messy in its own way, cleaned by the same Power Query rules every time. This page previews the two Power BI report pages from the same rules. <span id="live-link"></span></p>
+    <div class="bar-top">
+      <nav role="tablist" aria-label="Report pages">
+        <button role="tab" id="tab-summary" aria-selected="true" aria-controls="page-summary">Monthly Summary</button>
+        <button role="tab" id="tab-changed" aria-selected="false" aria-controls="page-changed">What Changed and Why</button>
+      </nav>
+      <label class="month" for="month">Report month<select id="month"></select></label>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="page-summary" role="tabpanel" aria-labelledby="tab-summary">
+    <div class="headline" id="wins"></div>
+    <div class="grid" id="cards"></div>
+    <h2>Each program against its household target</h2>
+    <div class="two">
+      <div class="table-scroll"><table id="programs"></table></div>
+      <div class="card"><strong>Households served by site</strong><div id="sites"></div></div>
+    </div>
+    <h2>Month by month</h2>
+    <div class="two">
+      <div class="card"><strong>Households served</strong><div class="trend" id="trend"></div></div>
+      <div class="card check"><strong>Load check</strong><p id="load-check"></p><p class="small" id="load-detail"></p></div>
+    </div>
+  </section>
+  <section id="page-changed" role="tabpanel" aria-labelledby="tab-changed" hidden>
+    <div class="headline" id="change-headline"></div>
+    <h2>Change in households served, by program</h2>
+    <div class="card" id="change-bars"></div>
+    <h2>Where the change came from</h2>
+    <div class="table-scroll"><table id="movers"></table></div>
+    <h2>Why, in the program leads' words</h2>
+    <div class="table-scroll"><table id="notes"></table></div>
+    <h2>Load check: every file against its own totals</h2>
+    <div class="table-scroll"><table id="audit"></table></div>
+    <p class="note">Each export prints its own record count and unit total at the bottom. A file ties when its data rows and units match those totals, and every row is either kept or set aside as a duplicate of a row already loaded.</p>
+  </section>
+</main>
+<footer class="wrap">Fictional organization, households and figures. Built by Andrea K. Cook.</footer>
+<script src="data/report-data.js"></script>
+<script>
+(function () {
+  const data = window.REPORT;
+  const fmt = (n, d = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const signed = (n) => (n > 0 ? "+" : n < 0 ? "-" : "") + fmt(Math.abs(n));
+  const pct = (p) => p === null ? "n/a" : (p > 0 ? "+" : p < 0 ? "-" : "") + Math.round(Math.abs(p) * 100) + "%";
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const select = document.getElementById("month");
+  data.months.slice().reverse().forEach((m) => {
+    const option = document.createElement("option");
+    option.value = m; option.textContent = data.reports[m].report_month_label;
+    select.appendChild(option);
+  });
+  select.value = data.latest;
+  if (data.live_url) {
+    document.getElementById("live-link").innerHTML = `<a href="${esc(data.live_url)}">Open the live Power BI report</a>.`;
+  }
+
+  function render() {
+    const r = data.reports[select.value];
+    document.getElementById("wins").textContent = r.wins_headline;
+    const t = r.totals;
+    const card = (title, c, unit, decimals) => `<div class="card"><div class="small">${title}</div><div class="big">${fmt(c.now, decimals)}</div>
+      <div class="small"><span class="${c.change >= 0 ? "up" : "down"}">${signed(c.change)}</span> ${unit} vs ${esc(r.prior_month_label)}</div></div>`;
+    document.getElementById("cards").innerHTML = card("Households served", t.households, "", 0) + card("Services delivered", t.services, "", 0)
+      + card("New households", t.new_households, "", 0) + card("Pounds of food distributed", r.pounds, "", 0);
+
+    const programs = r.programs.slice().sort((a, b) => b.households.now - a.households.now);
+    document.getElementById("programs").innerHTML = `<thead><tr><th>Program</th><th>Households</th><th>Target</th><th class="l">Status</th><th>Change</th><th>Units</th></tr></thead><tbody>`
+      + programs.map((p) => `<tr><td>${esc(p.program_name)}</td><td>${fmt(p.households.now)}</td><td>${p.target === null ? "none set" : fmt(p.target)}</td>
+        <td class="l">${p.target === null ? "" : p.target_met ? '<span class="chip good">At or above target</span>' : '<span class="chip build">Building toward target</span>'}</td>
+        <td>${pct(p.households.change_pct)}</td><td>${fmt(p.units.now)} ${esc(p.unit_label)}</td></tr>`).join("") + "</tbody>";
+
+    const maxSite = Math.max(...r.by_site.map((s) => s.households));
+    document.getElementById("sites").innerHTML = r.by_site.slice().sort((a, b) => b.households - a.households).map((s) =>
+      `<div class="hbar"><span>${esc(s.site_name)}</span><span class="track"><span class="fill" style="left:0;width:${(s.households / maxSite) * 100}%"></span></span><span>${fmt(s.households)}</span></div>`).join("");
+
+    const maxTrend = Math.max(...r.trend.map((m) => m.households));
+    document.getElementById("trend").innerHTML = r.trend.map((m) =>
+      `<div><b>${fmt(m.households)}</b><span style="height:${(m.households / maxTrend) * 110}px"></span>${esc(m.label)}</div>`).join("");
+
+    const tied = data.audit.filter((a) => a.ties).length;
+    document.getElementById("load-check").textContent = tied === data.audit.length
+      ? "Every file ties to its own export totals." : `${data.audit.length - tied} file(s) need a look before this goes out.`;
+    const dupes = data.audit.reduce((s, a) => s + a.duplicate_rows, 0);
+    const missing = data.audit.reduce((s, a) => s + a.missing_units_rows + a.unmapped_rows + a.missing_id_rows, 0);
+    document.getElementById("load-detail").textContent = `${data.audit.length} files read, ${fmt(data.kept_total)} services kept, ${fmt(dupes)} duplicate rows set aside, ${missing} rows flagged for a look.`;
+
+    const change = t.households;
+    document.getElementById("change-headline").textContent = `Households served ${change.change >= 0 ? "up" : "down"} ${pct(change.change_pct).replace(/[+-]/, "")} from ${r.prior_month_label}`;
+    const byChange = r.programs.slice().sort((a, b) => b.households.change - a.households.change);
+    const maxAbs = Math.max(...byChange.map((p) => Math.abs(p.households.change)), 1);
+    document.getElementById("change-bars").innerHTML = byChange.map((p) => {
+      const c = p.households.change, width = (Math.abs(c) / maxAbs) * 50;
+      const left = c >= 0 ? 50 : 50 - width;
+      return `<div class="hbar"><span>${esc(p.program_name)}</span><span class="track"><span class="fill ${c >= 0 ? "pos" : "neg"}" style="left:${left}%;width:${width}%"></span></span><span>${signed(c)}</span></div>`;
+    }).join("");
+    document.getElementById("movers").innerHTML = `<thead><tr><th>Program</th><th class="l">Site</th><th>${esc(r.prior_month_label)}</th><th>${esc(r.report_month_label)}</th><th>Change</th><th>%</th></tr></thead><tbody>`
+      + r.movers.map((m) => `<tr><td>${esc(m.program_name)}</td><td class="l">${esc(m.site_name)}</td><td>${fmt(m.households.prior)}</td><td>${fmt(m.households.now)}</td>
+        <td class="${m.households.change >= 0 ? "up" : "down"}">${signed(m.households.change)}</td><td>${pct(m.households.change_pct)}</td></tr>`).join("") + "</tbody>";
+    document.getElementById("notes").innerHTML = r.notes.length
+      ? `<thead><tr><th>Program</th><th class="l">Site</th><th class="l">Note</th></tr></thead><tbody>` + r.notes.map((n) =>
+        `<tr><td>${esc(n.program_name)}</td><td class="l">${esc(n.site_name)}</td><td class="wrap-cell">${esc(n.note)}</td></tr>`).join("") + "</tbody>"
+      : `<tbody><tr><td>No notes from program leads for ${esc(r.report_month_label)}.</td></tr></tbody>`;
+    document.getElementById("audit").innerHTML = `<thead><tr><th>File</th><th class="l">Sheet</th><th>Data rows</th><th>Blank rows</th><th>Duplicates</th><th>Kept</th><th>Footer count</th><th class="l">Check</th></tr></thead><tbody>`
+      + data.audit.map((a) => `<tr><td>${esc(a.source_file)}</td><td class="l">${esc(a.sheet_used)}</td><td>${fmt(a.data_rows)}</td><td>${fmt(a.blank_rows)}</td>
+        <td>${fmt(a.duplicate_rows)}</td><td>${fmt(a.kept_rows)}</td><td>${fmt(a.control_records)}</td>
+        <td class="l">${a.ties ? '<span class="chip good">Ties</span>' : '<span class="chip build">Check this file</span>'}</td></tr>`).join("") + "</tbody>";
+  }
+
+  const tabs = [["tab-summary", "page-summary"], ["tab-changed", "page-changed"]];
+  tabs.forEach(([tabId, pageId]) => document.getElementById(tabId).addEventListener("click", () => {
+    tabs.forEach(([t, p]) => {
+      document.getElementById(t).setAttribute("aria-selected", String(t === tabId));
+      document.getElementById(p).hidden = p !== pageId;
+    });
+  }));
+  select.addEventListener("change", render);
+  render();
+  if (location.hash === "#changed") document.getElementById("tab-changed").click();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+table MonthlyNote
+	lineageTag: 252c02ca-577b-573e-ac1b-e4defc082ec5
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 0a2b5fde-c76b-5bb8-85bf-422b889b543a
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column program_id
+		dataType: string
+		isHidden
+		lineageTag: 95c9e0b1-9b35-54fa-a629-564a4df43d6a
+		summarizeBy: none
+		sourceColumn: program_id
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: 6174d932-9a39-5239-8689-60c46689bc3b
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column note
+		dataType: string
+		lineageTag: 81b9b1ed-ace1-5bdc-80ab-1a252d234249
+		summarizeBy: none
+		sourceColumn: note
+
+	partition MonthlyNote = m
+		mode: import
+		source =
+				let
+				    Sheet = Table.Combine(List.Transform(TargetsWorkbook, each _{[Item = "Notes", Kind = "Sheet"]}[Data])),
+				    Filled = Table.SelectRows(Sheet, each [Month] <> null),
+				    Rows = List.Transform(Table.ToRecords(Filled), (r) => [
+				        month_start = fnParseDate(r[Month]),
+				        program_id = Record.FieldOrDefault(ProgramAliases, fnNormText(r[Program]), CleaningSettings[UnmappedId]),
+				        site_id = Record.FieldOrDefault(SiteAliases, fnNormText(r[Site]), CleaningSettings[UnmappedId]),
+				        note = fnAsText(r[Note])
+				    ])
+				in
+				    Table.FromRecords(Rows, type table [month_start = date, program_id = text, site_id = text, note = text])

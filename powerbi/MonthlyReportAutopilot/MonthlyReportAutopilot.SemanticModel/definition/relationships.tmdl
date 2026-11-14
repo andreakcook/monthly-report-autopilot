@@ -1,0 +1,31 @@
+relationship d8b46a3a-7015-5ddd-8d1c-932d7e532f5f
+	fromColumn: FactService.service_date
+	toColumn: DimDate.Date
+
+relationship 168530ee-af5a-598a-b441-ce6236a3ad94
+	fromColumn: FactService.site_id
+	toColumn: DimSite.site_id
+
+relationship cd423769-be55-543b-aa71-bf7fcf94b3e3
+	fromColumn: FactService.program_id
+	toColumn: DimProgram.program_id
+
+relationship be8c0b0b-c62e-5bf1-9510-753087eb7b69
+	fromColumn: FactTarget.month_start
+	toColumn: DimDate.Date
+
+relationship c833730e-5283-573f-9fa0-8e988091bb3a
+	fromColumn: FactTarget.program_id
+	toColumn: DimProgram.program_id
+
+relationship d8aacf33-cd3b-5f79-b526-535e564b665e
+	fromColumn: MonthlyNote.month_start
+	toColumn: DimDate.Date
+
+relationship e0816bdc-c07b-5692-be9a-a13f6c772c5b
+	fromColumn: MonthlyNote.program_id
+	toColumn: DimProgram.program_id
+
+relationship a750df90-467d-52bd-81f6-a669c7828219
+	fromColumn: MonthlyNote.site_id
+	toColumn: DimSite.site_id

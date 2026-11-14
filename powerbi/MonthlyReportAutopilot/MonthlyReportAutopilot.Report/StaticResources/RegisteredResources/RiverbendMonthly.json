@@ -1,0 +1,29 @@
+{
+  "name": "RiverbendMonthly",
+  "dataColors": [
+    "#16304A",
+    "#22C0B2",
+    "#0D7A72",
+    "#6B7893",
+    "#A9B1C1",
+    "#FD6846"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#33475B",
+  "tableAccent": "#22C0B2",
+  "good": "#0D7A72",
+  "neutral": "#6B7893",
+  "bad": "#FD6846",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16304A",
+      "fontSize": 13
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#33475B",
+      "fontSize": 10
+    }
+  }
+}

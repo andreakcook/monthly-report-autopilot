@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.pytest_cache/
+.venv/
+# Power BI Desktop local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Written by publish_to_service.py; holds tenant workspace and item ids
+config/deployed.json
