@@ -24,7 +24,7 @@ def test_seven_exports_and_one_targets_workbook():
 
 def test_may_has_title_rows_above_the_header():
     rows, _ = sheet_rows("Service Log May 2026.xlsx")
-    assert rows[0][0] == "Riverbend Community Center"
+    assert rows[0][0] == "Community Center"
     assert rows[3][0] == "Service ID"
 
 
@@ -53,7 +53,7 @@ def test_september_repeats_late_august_and_types_things_differently():
     assert any(isinstance(d, datetime) and d.month == 8 for d in dates)
     assert any(isinstance(d, str) and "/" in d for d in dates)
     assert any(isinstance(r[7], str) and r[7].endswith("lbs") for r in data)
-    assert {"North", "Downtown Branch", "RIVERBEND LAKESIDE"} <= {r[2] for r in data}
+    assert {"North", "Downtown Branch", "LAKESIDE CENTER"} <= {r[2] for r in data}
 
 
 def test_october_has_a_summary_tab_first_and_a_new_column():

@@ -29,7 +29,7 @@ Open the report > File > Embed report > **Publish to web (public)** > Create emb
 
 Publish to web makes the report public to anyone with the link. Only sample data goes there.
 
-## What the first real deployment taught (2026-11-14)
+## What the first real deployment taught
 
 - **Excel dates can arrive as serial numbers.** Power Query read some real date cells as numbers, and the first verify caught two thirds of the rows without a month. `fnParseDate` now reads dates, date-times and serial numbers alike; text is the only thing parsed by hand.
 - **Open the folder; do not list the site.** `SharePoint.Files` listed all 2,000+ files on the site for every loaded table. `SharePoint.Contents` opens the one folder.

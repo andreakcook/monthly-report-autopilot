@@ -23,12 +23,12 @@
     "units": ["total units", "total quantity"]
   },
   "sites": [
-    {"site_id": "FAC-NORTH", "site_name": "Riverbend North", "sort_order": 1,
-     "aliases": ["Riverbend North", "North", "North Branch"]},
-    {"site_id": "FAC-LAKESIDE", "site_name": "Riverbend Lakeside", "sort_order": 2,
-     "aliases": ["Riverbend Lakeside", "Lakeside", "Lakeside Branch"]},
-    {"site_id": "FAC-DOWNTOWN", "site_name": "Riverbend Downtown", "sort_order": 3,
-     "aliases": ["Riverbend Downtown", "Downtown", "Downtown Branch"]}
+    {"site_id": "FAC-NORTH", "site_name": "North Center", "sort_order": 1,
+     "aliases": ["North Center", "North", "North Branch"]},
+    {"site_id": "FAC-LAKESIDE", "site_name": "Lakeside Center", "sort_order": 2,
+     "aliases": ["Lakeside Center", "Lakeside", "Lakeside Branch"]},
+    {"site_id": "FAC-DOWNTOWN", "site_name": "Downtown Center", "sort_order": 3,
+     "aliases": ["Downtown Center", "Downtown", "Downtown Branch"]}
   ],
   "programs": [
     {"program_id": "PANTRY", "program_name": "Food Pantry", "unit_label": "pounds of food", "sort_order": 1,

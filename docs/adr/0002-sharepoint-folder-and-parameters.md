@@ -15,5 +15,5 @@ The report reads every file in one SharePoint folder. The site and folder are th
 ## Consequences
 
 - Scheduled refresh runs in the service with no gateway.
-- Moving the build to an organization's own tenant is a parameter change in the service (Settings > Parameters), matching the "start from the standard" rule: sample data on our side, same columns and names as the real export.
+- Moving the solution to an organization's own tenant is a parameter change in the service (Settings > Parameters), matching the "start from the standard" rule: sample data on our side, same columns and names as the real export.
 - File names do not matter beyond containing "Service Log" in some form, so nobody has to rename an export.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monthly Report Autopilot</title>
-<meta name="description" content="Fictional community center: six messy monthly Excel exports cleaned the same way every time, then a two-page monthly report that leads with wins.">
+<meta name="description" content="Three-site community center: six messy monthly Excel exports cleaned the same way every time, then a two-page monthly report that leads with wins.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap">
@@ -42,14 +42,14 @@ h2 { font: 600 26px/1.2 "Cormorant Garamond", Georgia, serif; color: var(--navy)
 .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
 .chip.good { background: var(--strong-bg); color: var(--teal-text); }
 .chip.build { background: var(--watch-bg); color: var(--watch); }
-.two { display: grid; gap: 14px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.two { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .table-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 th:first-child, td:first-child, th.l, td.l { text-align: left; }
 thead th { background: var(--navy); color: #fff; font-weight: 500; }
 td.wrap-cell { white-space: normal; min-width: 240px; text-align: left; }
-.hbar { display: grid; grid-template-columns: 170px 1fr 64px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.hbar { display: grid; grid-template-columns: minmax(110px, 170px) 1fr 48px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
 .hbar .track { background: var(--line); border-radius: 4px; height: 18px; position: relative; }
 .hbar .fill { background: var(--navy); height: 18px; border-radius: 4px; position: absolute; top: 0; }
 .hbar .fill.pos { background: var(--teal-text); }
@@ -68,7 +68,7 @@ footer { border-top: 1px solid var(--line); padding: 18px 0 32px; font-size: 13p
 <body>
 <header>
   <div class="wrap">
-    <p class="eyebrow">Riverbend Community Center · fictional sample data</p>
+    <p class="eyebrow">Three-site community center · sample data</p>
     <h1>The monthly program report, built once and refreshed on its own.</h1>
     <p class="meta">Six monthly Excel exports, each messy in its own way, cleaned by the same Power Query rules every time. This page previews the two Power BI report pages from the same rules. <span id="live-link"></span></p>
     <div class="bar-top">
@@ -108,7 +108,7 @@ footer { border-top: 1px solid var(--line); padding: 18px 0 32px; font-size: 13p
     <p class="note">Each export prints its own record count and unit total at the bottom. A file ties when its data rows and units match those totals, and every row is either kept or set aside as a duplicate of a row already loaded.</p>
   </section>
 </main>
-<footer class="wrap">Fictional organization, households and figures. Built by Andrea K. Cook.</footer>
+<footer class="wrap">Modeled on real finance and operations work. Sample data throughout, so client information stays private. Built by Andrea K. Cook.</footer>
 <script src="data/report-data.js"></script>
 <script>
 (function () {

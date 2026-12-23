@@ -95,7 +95,7 @@ def test_an_unknown_site_is_flagged_and_the_file_still_ties(tmp_path):
     wb = Workbook()
     ws = wb.active
     ws.append(["Service ID", "Service Date", "Site", "Program", "Household ID", "Household Size", "Service Type", "Units", "First Visit"])
-    ws.append(["SVC-900001", "11/02/2026", "Riverbend East", "Food Pantry", "CH-9999", 2, "Grocery pickup", 30, "Y"])
+    ws.append(["SVC-900001", "11/02/2026", "East Center", "Food Pantry", "CH-9999", 2, "Grocery pickup", 30, "Y"])
     ws.append(["Total Records:", 1])
     ws.append(["Total Units:", 30])
     wb.save(tmp_path / "Service Log Nov 2026.xlsx")

@@ -1,6 +1,6 @@
 # Before and after: time per month
 
-**This is an estimate for a fictional organization, not a measurement.** Each step's time is a judgment about one person doing it in Excel for four programs at three sites. A real engagement replaces these figures with a short time study of the person who builds the report today (the Sprint 1 "hours it takes today" measure).
+**This is an estimate on sample data, not a measurement.** Each step's time is a judgment about one person doing it in Excel for four programs at three sites. A real engagement replaces these figures with a short time study of the person who builds the report today (the Sprint 1 "hours it takes today" measure).
 
 ## Before: the report is rebuilt by hand
 

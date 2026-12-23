@@ -157,7 +157,7 @@ window.REPORT = {
    "movers": [
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 40,
       "prior": 26,
@@ -173,7 +173,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 32,
       "prior": 20,
@@ -189,7 +189,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 125,
       "prior": 120,
@@ -205,7 +205,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 145,
       "prior": 140,
@@ -221,7 +221,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 98,
       "prior": 95,
@@ -237,7 +237,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 25,
       "prior": 24,
@@ -253,7 +253,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 14,
       "prior": 14,
@@ -269,7 +269,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 18,
       "prior": 18,
@@ -285,7 +285,7 @@ window.REPORT = {
     },
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 0,
       "prior": 22,
@@ -301,7 +301,7 @@ window.REPORT = {
     },
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 0,
       "prior": 24,
@@ -368,22 +368,22 @@ window.REPORT = {
    ],
    "by_site": [
     {
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": 182
     },
     {
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": 152
     },
     {
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": 163
     }
    ],
    "notes": [
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "note": "Club is on summer break in June and July. Summer camp is reported separately."
     }
    ],
@@ -537,7 +537,7 @@ window.REPORT = {
    "movers": [
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 130,
       "prior": 125,
@@ -553,7 +553,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 150,
       "prior": 145,
@@ -569,7 +569,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 100,
       "prior": 98,
@@ -585,7 +585,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 34,
       "prior": 32,
@@ -601,7 +601,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 42,
       "prior": 40,
@@ -617,7 +617,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 15,
       "prior": 14,
@@ -633,7 +633,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 25,
       "prior": 25,
@@ -649,7 +649,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 18,
       "prior": 18,
@@ -716,15 +716,15 @@ window.REPORT = {
    ],
    "by_site": [
     {
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": 189
     },
     {
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": 157
     },
     {
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": 168
     }
    ],
@@ -879,7 +879,7 @@ window.REPORT = {
    "movers": [
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 20,
       "prior": 0,
@@ -895,7 +895,7 @@ window.REPORT = {
     },
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 18,
       "prior": 0,
@@ -911,7 +911,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 132,
       "prior": 130,
@@ -927,7 +927,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 102,
       "prior": 100,
@@ -943,7 +943,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 152,
       "prior": 150,
@@ -959,7 +959,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 26,
       "prior": 25,
@@ -975,7 +975,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 19,
       "prior": 18,
@@ -991,7 +991,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 15,
       "prior": 15,
@@ -1007,7 +1007,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 8,
       "prior": 34,
@@ -1023,7 +1023,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 10,
       "prior": 42,
@@ -1090,27 +1090,27 @@ window.REPORT = {
    ],
    "by_site": [
     {
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": 184
     },
     {
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": 127
     },
     {
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": 191
     }
    ],
    "notes": [
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "note": "Club started back August 12, so August is a partial month."
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "note": "Summer session ended July 31. August has make-up lessons only."
     }
    ],
@@ -1264,7 +1264,7 @@ window.REPORT = {
    "movers": [
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 24,
       "prior": 18,
@@ -1280,7 +1280,7 @@ window.REPORT = {
     },
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 26,
       "prior": 20,
@@ -1296,7 +1296,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 12,
       "prior": 8,
@@ -1312,7 +1312,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 14,
       "prior": 10,
@@ -1328,7 +1328,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 26,
       "prior": 26,
@@ -1344,7 +1344,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 15,
       "prior": 15,
@@ -1360,7 +1360,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 19,
       "prior": 19,
@@ -1376,7 +1376,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 100,
       "prior": 102,
@@ -1392,7 +1392,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 150,
       "prior": 152,
@@ -1408,7 +1408,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 128,
       "prior": 132,
@@ -1475,27 +1475,27 @@ window.REPORT = {
    ],
    "by_site": [
     {
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": 190
     },
     {
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": 129
     },
     {
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": 195
     }
    ],
    "notes": [
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "note": "First full month of the school year."
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "note": "Between sessions. Fall registration opened September 15."
     }
    ],
@@ -1649,7 +1649,7 @@ window.REPORT = {
    "movers": [
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 46,
       "prior": 14,
@@ -1665,7 +1665,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 178,
       "prior": 150,
@@ -1681,7 +1681,7 @@ window.REPORT = {
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 22,
       "prior": 12,
@@ -1697,7 +1697,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 25,
       "prior": 15,
@@ -1713,7 +1713,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 133,
       "prior": 128,
@@ -1729,7 +1729,7 @@ window.REPORT = {
     },
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": {
       "now": 104,
       "prior": 100,
@@ -1745,7 +1745,7 @@ window.REPORT = {
     },
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 25,
       "prior": 24,
@@ -1761,7 +1761,7 @@ window.REPORT = {
     },
     {
      "program_name": "After-School Club",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 27,
       "prior": 26,
@@ -1777,7 +1777,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": {
       "now": 18,
       "prior": 19,
@@ -1793,7 +1793,7 @@ window.REPORT = {
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": {
       "now": 14,
       "prior": 26,
@@ -1860,37 +1860,37 @@ window.REPORT = {
    ],
    "by_site": [
     {
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "households": 194
     },
     {
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "households": 175
     },
     {
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "households": 223
     }
    ],
    "notes": [
     {
      "program_name": "Food Pantry",
-     "site_name": "Riverbend Downtown",
+     "site_name": "Downtown Center",
      "note": "Saturday pantry hours started October 3. Most Saturday households were new to the pantry."
     },
     {
      "program_name": "Youth Swim Lessons",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "note": "Fall session started October 6, with two added Saturday classes."
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend North",
+     "site_name": "North Center",
      "note": "Classes met at the Lakeside studio October 5 to 30 while the North floor was refinished."
     },
     {
      "program_name": "Senior Wellness",
-     "site_name": "Riverbend Lakeside",
+     "site_name": "Lakeside Center",
      "note": "Hosted the North classes during the floor work. Most regulars followed."
     }
    ],

@@ -344,7 +344,7 @@ SLICER_SYNC_GROUP = "ReportMonth"
 
 def theme() -> dict:
     return {
-        "name": "RiverbendMonthly",
+        "name": "MonthlyReport",
         "dataColors": ["#16304A", "#22C0B2", "#0D7A72", "#6B7893", "#A9B1C1", "#FD6846"],
         "background": "#FFFFFF", "foreground": "#33475B", "tableAccent": "#22C0B2",
         "good": "#0D7A72", "neutral": "#6B7893", "bad": "#FD6846",
@@ -409,12 +409,12 @@ def build(out_root: Path, source: str = "sharepoint", site_url: str = pq.DEFAULT
     write_json(rdef / "report.json", {
         "$schema": f"{SCHEMA}/report/1.2.0/schema.json",
         "layoutOptimization": "None",
-        "themeCollection": {"customTheme": {"name": "RiverbendMonthly.json", "reportVersionAtImport": "5.61",
+        "themeCollection": {"customTheme": {"name": "MonthlyReport.json", "reportVersionAtImport": "5.61",
                                             "type": "RegisteredResources"}},
         "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources", "items": [
-            {"name": "RiverbendMonthly.json", "path": "RiverbendMonthly.json", "type": "CustomTheme"}]}],
+            {"name": "MonthlyReport.json", "path": "MonthlyReport.json", "type": "CustomTheme"}]}],
     })
-    write_json(report / "StaticResources" / "RegisteredResources" / "RiverbendMonthly.json", theme())
+    write_json(report / "StaticResources" / "RegisteredResources" / "MonthlyReport.json", theme())
     write_json(rdef / "pages" / "pages.json", {
         "$schema": f"{SCHEMA}/pagesMetadata/1.0.0/schema.json",
         "pageOrder": [p[0] for p in PAGES], "activePageName": PAGES[0][0]})

@@ -3,7 +3,7 @@
   "layoutOptimization": "None",
   "themeCollection": {
     "customTheme": {
-      "name": "RiverbendMonthly.json",
+      "name": "MonthlyReport.json",
       "reportVersionAtImport": "5.61",
       "type": "RegisteredResources"
     }
@@ -14,8 +14,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "RiverbendMonthly.json",
-          "path": "RiverbendMonthly.json",
+          "name": "MonthlyReport.json",
+          "path": "MonthlyReport.json",
           "type": "CustomTheme"
         }
       ]

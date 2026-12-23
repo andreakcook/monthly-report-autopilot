@@ -1,6 +1,6 @@
 # Architecture
 
-A monthly program report for a fictional community center, built so the monthly work is checking, not building. This page covers the parts, how data moves and where each rule lives. Decisions and their trade-offs are in [docs/adr](adr/).
+A monthly program report for a three-site community center, built so the monthly work is checking, not building. This page covers the parts, how data moves and where each rule lives. Decisions and their trade-offs are in [docs/adr](adr/).
 
 **What is in this repo and what runs where.** The cleaning rules, the generated Power Query M, the Power BI project (TMDL model and PBIR report), the sample exports, a Python copy of the cleaning used by the tests and the preview, and a deploy script. The M runs only inside Power BI: in the service after `publish_to_service.py`, or in Power BI Desktop on Windows. The tests prove the Python copy and the project are consistent; the deploy script's `verify` step proves the service's refreshed totals match the Python copy.
 

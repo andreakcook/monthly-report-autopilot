@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate six months of messy monthly Service Log exports for the fictional Riverbend Community Center.
+"""Generate six months of messy monthly Service Log exports for a three-site community center (sample data).
 
 Each file breaks the pattern a little differently, the way real exports drift over a year:
 title rows, renamed or reordered headers, a re-sent duplicate file, an overlapping date range,
@@ -37,8 +37,8 @@ FIXED_TIMESTAMP = datetime(2026, 11, 1, 6, 0, 0)
 
 PROGRAM_NAMES = {"PANTRY": "Food Pantry", "SWIM": "Youth Swim Lessons",
                  "AFTERSCHOOL": "After-School Club", "SENIOR": "Senior Wellness"}
-SITE_NAMES = {"FAC-NORTH": "Riverbend North", "FAC-LAKESIDE": "Riverbend Lakeside",
-              "FAC-DOWNTOWN": "Riverbend Downtown"}
+SITE_NAMES = {"FAC-NORTH": "North Center", "FAC-LAKESIDE": "Lakeside Center",
+              "FAC-DOWNTOWN": "Downtown Center"}
 
 # Households served per program, site and month (May..Oct). The October story lives here:
 # Saturday pantry hours at Downtown, the fall swim session at Lakeside, and senior classes
@@ -239,7 +239,7 @@ def write_export(path: Path, spec: ExportSpec, rows: list[dict], blank_positions
     ws.title = spec.sheet
     if spec.summary_sheet_first:
         summary = wb.create_sheet("Summary", 0)
-        summary.append(["Riverbend Community Center"])
+        summary.append(["Community Center"])
         summary.append(["Service Log summary. Detail is on the Service Log tab."])
         summary.append(["Records", len(rows)])
     for line in spec.title_rows:
@@ -263,7 +263,7 @@ def write_export(path: Path, spec: ExportSpec, rows: list[dict], blank_positions
             for cell in row:
                 if isinstance(cell.value, date):
                     cell.number_format = "mm/dd/yyyy"
-    wb.properties.creator = "Riverbend Service Log export"
+    wb.properties.creator = "Service Log export"
     wb.properties.created = FIXED_TIMESTAMP
     wb.properties.modified = FIXED_TIMESTAMP
     wb.save(path)
@@ -276,7 +276,7 @@ def build_exports(records: list[Record], out_dir: Path, seed: int) -> tuple[dict
     by_month: dict[tuple[int, int], list[Record]] = defaultdict(list)
     for record in records:
         by_month[month_of(record)].append(record)
-    standard_titles = lambda m: ["Riverbend Community Center",  # noqa: E731
+    standard_titles = lambda m: ["Community Center",  # noqa: E731
                                  f"Service Log Export: {m:02d}/01/2026 to {m:02d}/{calendar.monthrange(2026, m)[1]}/2026"]
     controls: dict[str, dict] = {}
 
@@ -312,8 +312,8 @@ def build_exports(records: list[Record], out_dir: Path, seed: int) -> tuple[dict
     # three ways, a third of the dates stored as text, and pantry units with "lbs" on them.
     overlap = [r for r in by_month[(2026, 8)] if r.service_date.day >= 29]
     sep_rows = []
-    site_variants = {"FAC-NORTH": ["Riverbend North", "North"], "FAC-LAKESIDE": ["Riverbend Lakeside", "RIVERBEND LAKESIDE"],
-                     "FAC-DOWNTOWN": ["Riverbend Downtown", "Downtown Branch"]}
+    site_variants = {"FAC-NORTH": ["North Center", "North"], "FAC-LAKESIDE": ["Lakeside Center", "LAKESIDE CENTER"],
+                     "FAC-DOWNTOWN": ["Downtown Center", "Downtown Branch"]}
     for record in overlap + by_month[(2026, 9)]:
         row = base_row(record)
         row["site"] = rng.choice(site_variants[record.site_id])
@@ -323,7 +323,7 @@ def build_exports(records: list[Record], out_dir: Path, seed: int) -> tuple[dict
             row["units"] = f"{record.units:g} lbs"
         sep_rows.append(row)
     sep = ExportSpec("Service Log Sep 2026.xlsx", "Service Log", STANDARD_HEADERS, FIELDS,
-                     ["Riverbend Community Center", "Service Log Export: 08/29/2026 to 09/30/2026"],
+                     ["Community Center", "Service Log Export: 08/29/2026 to 09/30/2026"],
                      ("Total Records:", "Total Units:"))
     controls[sep.file_name] = write_export(out_dir / sep.file_name, sep, sep_rows)
 
